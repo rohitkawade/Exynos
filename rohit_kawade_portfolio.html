@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rohit Kawade - SAP Analytics Cloud Solution Engineer | 3+ years experience in Planning Models, Data Actions, and Advanced Analytics">
+  <meta name="keywords" content="SAP Analytics Cloud, Planning Models, Data Actions, SAC Developer, BW/4HANA, Datasphere">
+  <meta name="author" content="Rohit Kawade">
+  <title>Rohit Kawade - SAP Analytics Cloud Developer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #185FA5;
+      --color-primary-light: #E6F1FB;
+      --color-text-primary: #2C2C2A;
+      --color-text-secondary: #888780;
+      --color-background-primary: #FFFFFF;
+      --color-background-secondary: #F1EFE8;
+      --color-border-light: rgba(0, 0, 0, 0.1);
+      --color-border-medium: rgba(0, 0, 0, 0.2);
+      --color-success: #3B6D11;
+      --color-info: #185FA5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-primary: #85B7EB;
+        --color-primary-light: #042C53;
+        --color-text-primary: #E8E8E6;
+        --color-text-secondary: #B4B2A9;
+        --color-background-primary: #1A1A18;
+        --color-background-secondary: #2C2C2A;
+        --color-border-light: rgba(255, 255, 255, 0.1);
+        --color-border-medium: rgba(255, 255, 255, 0.2);
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+      color: var(--color-text-primary);
+      background-color: var(--color-background-primary);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      opacity: 0.8;
+    }
+
+    section {
+      padding: 2.5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header Section */
+    .header {
+      background: linear-gradient(135deg, var(--color-background-secondary) 0%, var(--color-background-primary) 100%);
+      border-bottom: 1px solid var(--color-border-light);
+      padding: 4rem 2rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .header .title {
+      font-size: 1.3rem;
+      color: var(--color-primary);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .header .meta {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+    }
+
+    .header .meta a {
+      color: var(--color-text-secondary);
+      border-bottom: 1px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .header .meta a:hover {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    /* About Section */
+    .about {
+      text-align: center;
+    }
+
+    .about p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      border: 1px solid var(--color-border-light);
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      color: var(--color-text-primary);
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--color-primary);
+      margin: 0.8rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* Skills Grid */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-light);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--color-primary);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 4px 12px rgba(24, 95, 165, 0.15);
+      transform: translateY(-3px);
+    }
+
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+
+    .skill-card.active {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary);
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      color: var(--color-text-primary);
+    }
+
+    .skill-level {
+      font-size: 0.8rem;
+      color: var(--color-text-secondary);
+    }
+
+    .skill-card.active .skill-level {
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--color-primary), var(--color-border-light));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      border: 3px solid var(--color-background-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-light);
+      transition: all 0.3s ease;
+    }
+
+    .timeline-item:hover::before {
+      box-shadow: 0 0 0 6px var(--color-primary-light);
+      transform: scale(1.1);
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      color: var(--color-text-primary);
+    }
+
+    .timeline-subtitle {
+      font-size: 0.95rem;
+      color: var(--color-primary);
+      margin: 0.3rem 0 0.8rem;
+      font-weight: 500;
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+
+    .timeline-desc ul {
+      margin-left: 1.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .timeline-desc li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-light);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 3px;
+      background: var(--color-primary);
+      transition: left 0.3s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 8px 24px rgba(24, 95, 165, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .project-card:hover::before {
+      left: 0;
+    }
+
+    .project-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: var(--color-text-primary);
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--color-border-light);
+      transition: all 0.3s ease;
+    }
+
+    .tag:hover {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      text-align: center;
+      background: var(--color-background-secondary);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      border: 1px solid var(--color-border-light);
+      margin: 3rem auto;
+      max-width: 800px;
+    }
+
+    .contact-section h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-section > p {
+      color: var(--color-text-secondary);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .contact-link a {
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .contact-link-label {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Education Section */
+    .education-box {
+      background: var(--color-background-primary);
+      border: 1px solid var(--color-border-light);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .degree {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .institution {
+      font-size: 0.95rem;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .graduation {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+      margin-bottom: 0.8rem;
+    }
+
+    .cgpa {
+      display: inline-block;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Certifications */
+    .certifications-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .certification-item {
+      background: var(--color-background-primary);
+      border-left: 3px solid var(--color-primary);
+      border-radius: 8px;
+      padding: 1.5rem;
+      border-top: 1px solid var(--color-border-light);
+      border-right: 1px solid var(--color-border-light);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .cert-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--color-text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .cert-issuer {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--color-background-primary);
+      border-bottom: 1px solid var(--color-border-light);
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.95);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      nav {
+        background-color: rgba(26, 26, 24, 0.95);
+      }
+    }
+
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Download Button */
+    .download-btn {
+      display: inline-block;
+      background: var(--color-primary);
+      color: white;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 2rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .download-btn:hover {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      box-shadow: 0 4px 12px rgba(24, 95, 165, 0.3);
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .header .meta {
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .skills-container {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 0.8rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-links {
+        gap: 1.5rem;
+      }
+
+      section {
+        padding: 1.5rem 1rem;
+      }
+
+      .nav-container {
+        gap: 1rem;
+        padding: 0.8rem 1rem;
+      }
+    }
+
+    @media print {
+      nav {
+        display: none;
+      }
+
+      .download-btn {
+        display: none;
+      }
+
+      section {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <div class="header">
+    <h1>Rohit Kawade</h1>
+    <div class="title">SAP Analytics Cloud Solution Engineer</div>
+    <div class="meta">
+      <span>📍 Pune, Maharashtra</span>
+      <span>📱 +91-9096106710</span>
+      <span><a href="mailto:rohitkawade1189@gmail.com">✉ rohitkawade1189@gmail.com</a></span>
+      <span><a href="https://linkedin.com/in/rohitkawade" target="_blank">🔗 LinkedIn</a></span>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <div class="section-title">About</div>
+    <p>SAP Analytics Cloud Developer with <span class="highlight">3+ years</span> of hands-on expertise designing planning models, stories, and data integration pipelines across finance, sales, and supply chain domains.</p>
+    <p>Proven track record of delivering solutions consumed by <span class="highlight">5 business units</span> and <span class="highlight">20+ end users</span>, with <span class="highlight">85% adoption uplift</span> and <span class="highlight">60% reduction in issue triage time</span>.</p>
+    <p>Internally recognized as a <span class="highlight">Certified SAP Data Analyst</span> for driving solution quality and stakeholder impact. Actively pursuing transition into <span class="highlight">SAP BDC Solution Engineering/Presales</span> roles and aspiring toward an MBA in Strategy.</p>
+    <div class="cert-badge">🏆 Certified SAP Data Analyst</div>
+  </section>
+
+  <section id="skills">
+    <div class="section-title">Core Competencies</div>
+    <div class="skills-container" id="skillsContainer"></div>
+  </section>
+
+  <section id="experience">
+    <div class="section-title">Professional Experience</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">March 2024 – Present</div>
+        <div class="timeline-title">SAP Analytics Cloud Solution Engineer</div>
+        <div class="timeline-subtitle">Tech Mahindra — Pune, India</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Develop multi-dimensional SAC planning models across cost center, profit center, and company code hierarchies, supporting integrated planning processes for 5 business units.</li>
+            <li>Engineer Data Actions and Multi Actions automating cross-model copy, allocations, and commission calculations with conditional logic, eliminating 1 full day of manual effort per planning run.</li>
+            <li>Design and govern reusable public dimensions (Account, Cost Center, Profit Center, Company Code), centralizing master data across all planning models.</li>
+            <li>Automate daily actuals integration from S/4HANA into SAC planning models, sustaining reliable refresh schedules with zero data-quality incidents.</li>
+            <li>Author Blueprints, Functional, and Technical Specifications (FSDs/TSDs) documenting data flow, calculation logic, and reusable design standards.</li>
+            <li>Mentor 20+ junior developers on SAC story design, planning models, and Advanced Formulas through structured knowledge-transfer sessions.</li>
+            <li>Recognized internally with "Pat on the Back" award and certified as a SAP Data Analyst for solution quality and stakeholder impact.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">June 2023 – March 2024</div>
+        <div class="timeline-title">Associate Software Engineer</div>
+        <div class="timeline-subtitle">Tech Mahindra — SAP Analytics Cloud Support & Development</div>
+        <div class="timeline-desc">
+          <ul>
+            <li>Configured SSO-enabled live connections to BW and S/4HANA Cloud, enabling secure data access.</li>
+            <li>Implemented role-based authorizations and row-level security on P&L reports, ensuring controlled access aligned with finance governance policies.</li>
+            <li>Delivered 8 SAC stories for finance, sales, and supply chain, raising self-service BI adoption by 45%.</li>
+            <li>Developed ODE-based interactive reports leveraging input controls, page-level filters, linked dimensions, and calculated measures, reducing issue triage time by 60%.</li>
+            <li>Executed 4 enterprise content migrations using SAC Content Network and CTMS across DEV → QA → PROD with zero rollback incidents.</li>
+            <li>Established backend SAP BTP landscape using Cloud Connector (SCC), enabling secure on-premise to cloud connectivity.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-title">Key Projects</div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon">📊</div>
+        <div class="project-title">Sales Performance Analytics</div>
+        <div class="project-desc">Designed comprehensive dashboards tracking revenue, pipeline, win/loss ratios, and customer trends. Built KPIs measuring YoY/quarterly growth, product-level profitability, and regional performance with Geo Map visualizations.</div>
+        <div class="project-tags">
+          <span class="tag">SAC Stories</span>
+          <span class="tag">Geo Mapping</span>
+          <span class="tag">KPIs</span>
+          <span class="tag">Drill-Down</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">⚙️</div>
+        <div class="project-title">Planning Model Architecture</div>
+        <div class="project-desc">Engineered multi-dimensional planning models with automated Data Actions for allocations and commission calculations. Implemented version management and currency conversion across 5 business units with conditional logic.</div>
+        <div class="project-tags">
+          <span class="tag">Planning Models</span>
+          <span class="tag">Data Actions</span>
+          <span class="tag">Hierarchies</span>
+          <span class="tag">Automation</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🔗</div>
+        <div class="project-title">Data Integration Pipeline</div>
+        <div class="project-desc">Automated daily actuals integration from S/4HANA into SAC planning models with zero data-quality incidents. Established Cloud Connector landscape for secure on-premise to cloud connectivity and scheduled refresh cycles.</div>
+        <div class="project-tags">
+          <span class="tag">S/4HANA</span>
+          <span class="tag">Integration</span>
+          <span class="tag">Live Connections</span>
+          <span class="tag">BTP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Technical Skills</div>
+    <div style="max-width: 800px; margin: 0 auto;">
+      <div class="education-box">
+        <div class="cert-title" style="color: var(--color-primary); margin-bottom: 1rem; font-size: 1rem;">SAP Analytics Cloud (Planning & Analytics)</div>
+        <p style="color: var(--color-text-secondary); font-size: 0.95rem;">Planning Models · Input Templates · Data Actions & Multi Actions · Advanced Formulas · Allocation · Cross-Model Copy · Version & Currency Management · Rolling Forecast · ODE</p>
+      </div>
+
+      <div class="education-box">
+        <div class="cert-title" style="color: var(--color-primary); margin-bottom: 1rem; font-size: 1rem;">Data Modeling & Reporting</div>
+        <p style="color: var(--color-text-secondary); font-size: 0.95rem;">Public & Private Dimensions · Hierarchies · KPIs · Calculated Measures · Star-Schema Design · Variance Analysis · Plan-vs-Actual Reporting · Drill-Down & Linked Analysis</p>
+      </div>
+
+      <div class="education-box">
+        <div class="cert-title" style="color: var(--color-primary); margin-bottom: 1rem; font-size: 1rem;">Integration & Connectivity</div>
+        <p style="color: var(--color-text-secondary); font-size: 0.95rem;">Live & Import Connections · SAP BW/4HANA · S/4HANA Finance · SAP Datasphere · OData APIs · Flat-File Ingestion · Cloud Connector (SCC)</p>
+      </div>
+
+      <div class="education-box">
+        <div class="cert-title" style="color: var(--color-primary); margin-bottom: 1rem; font-size: 1rem;">Governance, Security & Delivery</div>
+        <p style="color: var(--color-text-secondary); font-size: 0.95rem;">Role-Based Authorizations · Row-Level Security · SSO · Content Network & CTMS Transports · Performance Optimization · FSD/TSD Authoring · UAT Support</p>
+      </div>
+
+      <div class="education-box">
+        <div class="cert-title" style="color: var(--color-primary); margin-bottom: 1rem; font-size: 1rem;">Tools & Platforms</div>
+        <p style="color: var(--color-text-secondary); font-size: 0.95rem;">SAP Analytics Cloud · SAP BW/4HANA · SAP Datasphere · SAP BTP · MS Excel · Jira · ServiceNow</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Education & Certifications</div>
+    <div style="max-width: 800px; margin: 0 auto;">
+      <div class="education-box">
+        <div class="degree">Bachelor of Technology</div>
+        <div class="institution">Electronics and Telecommunication</div>
+        <div class="graduation">Government College of Engineering, Amravati, M.H. | 2018 – 2022</div>
+        <div class="cgpa">CGPA: 7.71</div>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--color-text-primary);">Professional Certifications</h3>
+        <div class="certifications-list">
+          <div class="certification-item">
+            <div class="cert-title">🏆 Certified SAP Data Analyst</div>
+            <div class="cert-issuer">SAP Certification</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <h2>Get in Touch</h2>
+    <p>Open to discussing SAP Analytics solutions, presales opportunities, and strategic planning initiatives.</p>
+    <div class="contact-links">
+      <div class="contact-link">
+        <a href="mailto:rohitkawade1189@gmail.com">rohitkawade1189@gmail.com</a>
+        <span class="contact-link-label">Email</span>
+      </div>
+      <div class="contact-link">
+        <a href="https://linkedin.com/in/rohitkawade" target="_blank">LinkedIn Profile</a>
+        <span class="contact-link-label">Connect</span>
+      </div>
+      <div class="contact-link">
+        <span>+91-9096106710</span>
+        <span class="contact-link-label">Phone</span>
+      </div>
+    </div>
+    <button class="download-btn" onclick="printResume()">📥 Download as PDF</button>
+  </section>
+
+  <script>
+    const skills = [
+      { name: 'Planning Models', level: 'Expert', icon: '📊' },
+      { name: 'Data Actions', level: 'Expert', icon: '⚙️' },
+      { name: 'Advanced Formulas', level: 'Expert', icon: '📐' },
+      { name: 'BW/4HANA', level: 'Advanced', icon: '🗄️' },
+      { name: 'S/4HANA Finance', level: 'Advanced', icon: '💰' },
+      { name: 'Datasphere', level: 'Advanced', icon: '☁️' },
+      { name: 'Live Connections', level: 'Expert', icon: '🔗' },
+      { name: 'Reporting & Analytics', level: 'Expert', icon: '📈' },
+      { name: 'Row-Level Security', level: 'Advanced', icon: '🔐' },
+      { name: 'SAP BTP', level: 'Intermediate', icon: '🚀' },
+      { name: 'Allocation Models', level: 'Advanced', icon: '🎯' },
+      { name: 'SCIM API', level: 'Intermediate', icon: '👥' }
+    ];
+
+    const skillsContainer = document.getElementById('skillsContainer');
+
+    skills.forEach((skill, index) => {
+      const card = document.createElement('div');
+      card.className = 'skill-card';
+      card.innerHTML = `
+        <div class="skill-icon">${skill.icon}</div>
+        <div class="skill-name">${skill.name}</div>
+        <div class="skill-level">${skill.level}</div>
+      `;
+
+      card.addEventListener('click', () => {
+        card.classList.toggle('active');
+      });
+
+      skillsContainer.appendChild(card);
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Print to PDF function
+    function printResume() {
+      window.print();
+    }
+
+    // Add animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('section').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
